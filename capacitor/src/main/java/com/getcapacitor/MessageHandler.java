@@ -14,8 +14,8 @@ public class MessageHandler {
   private WebView webView;
 
 
-  public MessageHandler(Bridge avocado, WebView webView) {
-    this.bridge = avocado;
+  public MessageHandler(Bridge capacitor, WebView webView) {
+    this.bridge = capacitor;
     this.webView = webView;
 
     webView.addJavascriptInterface(this, "androidBridge");
@@ -66,7 +66,7 @@ public class MessageHandler {
         data.put("data", successResult);
       }
 
-      final String runScript = "window.Avocado.fromNative(" + data.toString() + ")";
+      final String runScript = "window.Capacitor.fromNative(" + data.toString() + ")";
 
       final WebView webView = this.webView;
       webView.post(new Runnable() {

@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getTargetContext();
 
-        assertEquals("com.avocadojs.android", appContext.getPackageName());
+        assertEquals("com.getcapacitor.android", appContext.getPackageName());
     }
 }

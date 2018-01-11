@@ -34,10 +34,10 @@ import java.util.Map;
 
 
 /**
- * Bridge is the main entrypoint for Avocado
+ * Bridge is the main entrypoint for Capacitor
  */
 public class Bridge {
-  public static final String TAG = "Avocado";
+  public static final String TAG = "Capacitor";
 
   // The name of the directory we use to look for index.html and the rest of our web assets
   public static final String DEFAULT_WEB_ASSET_DIR = "public";
@@ -106,7 +106,7 @@ public class Bridge {
   public Activity getActivity() { return this.context; }
 
   /**
-   * Get the core WebView under Avocado's control
+   * Get the core WebView under Capacitor's control
    * @return
    */
   public WebView getWebView() {
@@ -315,7 +315,7 @@ public class Bridge {
 
   /**
    * Build the JSInjector that will be used to inject JS into files served to the app,
-   * to ensure that Avocado's JS and the JS for all the plugins is loaded each time.
+   * to ensure that Capacitor's JS and the JS for all the plugins is loaded each time.
    */
   private JSInjector getJSInjector() {
     try {
@@ -324,7 +324,7 @@ public class Bridge {
 
       return new JSInjector(coreJS, pluginJS);
     } catch(JSExportException ex) {
-      Log.e(TAG, "Unable to export Avocado JS. App will not function!", ex);
+      Log.e(TAG, "Unable to export Capacitor JS. App will not function!", ex);
     }
     return null;
   }

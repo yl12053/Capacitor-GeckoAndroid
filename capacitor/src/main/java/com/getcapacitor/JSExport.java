@@ -27,24 +27,24 @@ public class JSExport {
 
       return b.toString();
     } catch(IOException ex) {
-      throw new JSExportException("Unable to load native-bridge.js. Avocado will not function!", ex);
+      throw new JSExportException("Unable to load native-bridge.js. Capacitor will not function!", ex);
     }
   }
 
   public static String getPluginJS(Collection<PluginHandle> plugins) {
     List<String> lines = new ArrayList<String>();
 
-    lines.add("// Begin: Avocado Plugin JS");
+    lines.add("// Begin: Capacitor Plugin JS");
 
     for(PluginHandle plugin : plugins) {
       lines.add("(function(w) {\n" +
-          "var a = w.Avocado; var p = a.Plugins;\n" +
+          "var a = w.Capacitor; var p = a.Plugins;\n" +
           "var t = p['" + plugin.getId() + "'] = {};\n" +
           "t.addListener = function(eventName, callback) {\n" +
-          "  return w.Avocado.addListener('" + plugin.getId() + "', eventName, callback);\n" +
+          "  return w.Capacitor.addListener('" + plugin.getId() + "', eventName, callback);\n" +
           "}\n" +
           "t.removeListener = function(eventName, callback) {\n" +
-          "  return w.Avocado.removeListener('" + plugin.getId() + "', eventName, callback);\n" +
+          "  return w.Capacitor.removeListener('" + plugin.getId() + "', eventName, callback);\n" +
           "}");
 
 
@@ -81,13 +81,13 @@ public class JSExport {
 
     switch(returnType) {
       case PluginMethod.RETURN_NONE:
-        lines.add("return w.Avocado.nativeCallback('" + plugin.getId() + "', '" + method.getName() + "', " + CATCHALL_OPTIONS_PARAM + ")");
+        lines.add("return w.Capacitor.nativeCallback('" + plugin.getId() + "', '" + method.getName() + "', " + CATCHALL_OPTIONS_PARAM + ")");
         break;
       case PluginMethod.RETURN_PROMISE:
-        lines.add("return w.Avocado.nativePromise('" + plugin.getId() + "', '" + method.getName() + "', " + CATCHALL_OPTIONS_PARAM + ")");
+        lines.add("return w.Capacitor.nativePromise('" + plugin.getId() + "', '" + method.getName() + "', " + CATCHALL_OPTIONS_PARAM + ")");
         break;
       case PluginMethod.RETURN_CALLBACK:
-        lines.add("return w.Avocado.nativeCallback('" + plugin.getId() + "', '" +
+        lines.add("return w.Capacitor.nativeCallback('" + plugin.getId() + "', '" +
             method.getName() + "', " + CATCHALL_OPTIONS_PARAM + ", " + CALLBACK_PARAM + ")");
         break;
       default:
